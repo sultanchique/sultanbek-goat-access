@@ -1,0 +1,24 @@
+name: Заявка на скачивание
+description: Запросить доступ к сборке
+title: "Заявка на скачивание"
+body:
+  - type: input
+    id: who
+    attributes:
+      label: Имя и компания
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Для какого бизнеса нужна сборка
+      description: Заявка видна всем. Не указывайте телефон, пароли и токены.
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Условия
+      options:
+        - label: Не буду передавать, публиковать и перепродавать сборку
+          required: true
