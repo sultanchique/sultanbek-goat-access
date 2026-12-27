@@ -1,0 +1,25 @@
+# Владелец ставит на заявку метку «одобрено», автор заявки получает приглашение только на чтение.
+name: Выдать доступ
+on:
+  issues:
+    types: [labeled]
+permissions:
+  issues: write
+jobs:
+  invite:
+    if: github.event.label.name == 'одобрено' && github.event.sender.login == vars.APPROVER
+    runs-on: ubuntu-latest
+    steps:
+      - name: Пригласить
+        env:
+          GH_TOKEN: ${{ secrets.ACCESS_TOKEN }}
+          KIT_REPO: ${{ vars.KIT_REPO }}
+          USER_LOGIN: ${{ github.event.issue.user.login }}
+        run: gh api -X PUT "repos/$KIT_REPO/collaborators/$USER_LOGIN" -f permission=pull --silent
+      - name: Ответить и закрыть
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          KIT_REPO: ${{ vars.KIT_REPO }}
+        run: |
+          gh issue close "$ISSUE" -R "$GITHUB_REPOSITORY" -c "Доступ одобрен. Примите приглашение: https://github.com/$KIT_REPO/invitations"
